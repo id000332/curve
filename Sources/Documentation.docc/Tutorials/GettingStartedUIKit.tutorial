@@ -1,6 +1,6 @@
 @Tutorial(time: 15) {
-    @Intro(title: "Getting Started with Kingfhser") {
-        Installs Kingfisher to your project, setup everything and some starter examples of the core functionality.
+    @Intro(title: "Getting Started with Kingfisher (UIKit)") {
+        Installs Kingfisher and basic usage of the framework with UIKit.
         
         @Image(source: "getting-started-card", alt: "")
     }
