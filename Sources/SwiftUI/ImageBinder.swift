@@ -29,13 +29,15 @@ import SwiftUI
 
 @available(iOS 13.0, OSX 10.15, tvOS 13.0, watchOS 6.0, *)
 extension KFImage {
-    class ImageBinder: BindableObject {
+    public class ImageBinder: BindableObject {
         let url: URL
 
-        var didChange = PassthroughSubject<KFCrossPlatformImage?, Never>()
+        public var didChange = PassthroughSubject<KFCrossPlatformImage?, Never>()
         var subject = PassthroughSubject<RetrieveImageResult, KingfisherError>()
 
         var subscriber: Subscribers.Sink<PassthroughSubject<RetrieveImageResult, KingfisherError>>?
+
+        var downloadTask: DownloadTask?
 
         var image: Kingfisher.KFCrossPlatformImage? {
             didSet {
@@ -48,7 +50,7 @@ extension KFImage {
         }
 
         func start() {
-            _ = KingfisherManager.shared.retrieveImage(with: .network(url)) { r in
+            downloadTask = KingfisherManager.shared.retrieveImage(with: .network(url)) { r in
                 switch r {
                 case .success(let result):
                     self.image = result.image
@@ -58,6 +60,10 @@ extension KFImage {
                     self.subject.send(completion: .failure(error))
                 }
             }
+        }
+
+        public func cancel() {
+            downloadTask?.cancel()
         }
     }
 
