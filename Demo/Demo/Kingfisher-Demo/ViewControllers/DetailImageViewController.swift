@@ -36,11 +36,8 @@ class DetailImageViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         scrollView.delegate = self
-    }
-
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        imageView.kf.setImage(with: imageURL) { result in
+        
+        imageView.kf.setImage(with: imageURL, options: [.memoryCacheExpiration(.expired)]) { result in
             guard let image = result.value?.image else {
                 return
             }
@@ -52,7 +49,7 @@ class DetailImageViewController: UIViewController {
             DispatchQueue.main.async {
                 self.scrollView.zoomScale = minScale
             }
-
+            
             self.infoLabel.text = "\(image.size)"
         }
     }
