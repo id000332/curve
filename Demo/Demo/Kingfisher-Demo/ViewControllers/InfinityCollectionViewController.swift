@@ -48,7 +48,8 @@ class InfinityCollectionViewController: UICollectionViewController {
     override func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView
             .dequeueReusableCell(withReuseIdentifier: reuseIdentifier, for: indexPath) as! ImageCollectionViewCell
-        let url = ImageLoader.sampleImageURL(at: indexPath.row % 10)
+        let urls = ImageLoader.sampleImageURLs
+        let url = urls[indexPath.row % urls.count]
 
         // Mark each row as a new image.
         let resource = ImageResource(downloadURL: url, cacheKey: "key-\(indexPath.row)")
