@@ -47,6 +47,7 @@ struct MainView: View {
             NavigationLink(destination: GridDemo()) { Text("Grid") }
             NavigationLink(destination: AnimatedImageDemo()) { Text("Animated Image") }
             NavigationLink(destination: GeometryReaderDemo()) { Text("Geometry Reader") }
+            NavigationLink(destination: TransitionViewDemo()) { Text("Transition") }
         }.navigationBarTitle(Text("SwiftUI Sample"))
     }
 }
