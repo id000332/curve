@@ -1,5 +1,5 @@
 //
-//  CollectionViewCell.swift
+//  ImageCollectionViewCell.swift
 //  Kingfisher-Demo
 //
 //  Created by Wei Wang on 15/4/6.
