@@ -46,6 +46,7 @@ struct MainView: View {
             NavigationLink(destination: LazyVStackDemo()) { Text("Stack") }
             NavigationLink(destination: GridDemo()) { Text("Grid") }
             NavigationLink(destination: AnimatedImageDemo()) { Text("Animated Image") }
+            NavigationLink(destination: GeometryReaderDemo()) { Text("Geometry Reader") }
         }.navigationBarTitle(Text("SwiftUI Sample"))
     }
 }
