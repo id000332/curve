@@ -40,8 +40,13 @@ struct MainView: View {
                     Text("Clear Cache").foregroundColor(.blue)
                 }
             )
-            NavigationLink(destination: SwiftUIView()) { Text("Basic Image") }
-            NavigationLink(destination: SwiftUIList()) { Text("List") }
+            NavigationLink(destination: SingleViewDemo()) { Text("Basic Image") }
+            NavigationLink(destination: SizingAnimationDemo()) { Text("Sizing Toggle") }
+            NavigationLink(destination: ListDemo()) { Text("List") }
+            if #available(iOS 14.0, *) {
+                NavigationLink(destination: LazyVStackDemo()) { Text("Stack") }
+                NavigationLink(destination: GridDemo()) { Text("Grid") }
+            }
         }.navigationBarTitle(Text("SwiftUI Sample"))
     }
 }
