@@ -26,10 +26,26 @@
 
 import UIKit
 
+#if canImport(SwiftUI)
+import SwiftUI
+#endif
+
 class MainViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Kingfisher"
         setupOperationNavigationBar()
     }
+
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        if indexPath.row == 9 {
+
+            if #available(iOS 13.0, *) {
+                navigationController?.pushViewController(UIHostingController(rootView: SwiftUIView()), animated: true)
+            } else {
+                print("Not supported on this deploy platform.")
+            }
+        }
+    }
+
 }
